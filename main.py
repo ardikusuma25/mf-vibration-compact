@@ -361,6 +361,7 @@ def main(argv):
         names = sorted(os.listdir(input_dir))
     except OSError:
         return 1
+    os.makedirs(output_dir, exist_ok=True)
     for name in names:
         if name.endswith(".in"):
             run_case(os.path.join(input_dir, name),
